@@ -1,0 +1,22 @@
+main.cpp:620 genre AJOUT ETOILE
+main.cpp:689 genre DEPLACEMENT ETOILE
+main.cpp:1210 genre ECHELLE ETOILE
+main.cpp:1225 genre ROTATION ETOILE
+main.cpp:1239 genre MIROIR ETOILE
+main.cpp:1437 genre OPACITE ETOILE
+main.cpp:694 genre SUPPRESSION ETOILE
+main.cpp:727 genre PROFONDEUR ETOILE
+main.cpp:1267 genre RANGEMENT ETOILE
+main.cpp:1096 genre TRAIT ETOILE
+main.cpp:1430 genre EFFACEMENT ETOILE
+main.cpp:989 genre OUVERTURE SANS_ETOILE
+
+Le treizième : main.cpp:1264 genre GRILLE
+
+Comment je l'ai trouvé :
+J'ai recherché les données enregistrées par NkRefSerialize dans NkRefFile.h. J'ai constaté que la variable showGrid est enregistrée dans le fichier. Ensuite, j'ai recherché où cette variable est modifiée dans main.cpp. J'ai trouvé sa modification à la ligne 1264 avec l'instruction showGrid = !showGrid. Cette modification ne déclenche pas boardDirty = true.
+
+Ce que l'étoile change au branchement :
+L'étoile indique que la planche a été modifiée et permet de signaler qu'une sauvegarde est nécessaire. Le changement de grille est bien enregistré par le sérialiseur, mais il ne déclenche pas cette indication.
+
+La fonction Touch doit être appelée après chaque modification réelle d'une donnée enregistrée par NkRefSerialize, notamment après l'ajout, le déplacement, le changement d'échelle, la rotation, le miroir, l'opacité, la suppression, le changement de profondeur, le rangement et le dessin. Elle doit également être appelée après les changements de vue, de thème ou de grille si ces changements doivent déclencher une sauvegarde automatique. L'étoile ne détecte pas les modifications qui ne passent pas par un appel à Touch, même si leurs données sont enregistrées par le sérialiseur.

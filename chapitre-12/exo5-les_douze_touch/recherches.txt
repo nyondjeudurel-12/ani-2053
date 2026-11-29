@@ -1,0 +1,93 @@
+commit :
+Commande :
+git --no-pager log -1 --format=%h
+
+Résultat :
+0d50a971f
+
+
+Les appels :
+
+Commande :
+git --no-pager grep -n -E "AddItem|MoveSelected|MirrorSelected|RemoveSelected|RaiseActive|Pack|BeginStroke|AppendStrokePoint|UndoStroke|ClearStrokes" -- Applications/NkRef/src/NkRef/main.cpp
+
+Résultat :
+Applications/NkRef/src/NkRef/main.cpp:192:                      int32 packFrame = -1;  ///< NK_AGENT_PACK=n : Pack à la frame n
+Applications/NkRef/src/NkRef/main.cpp:620:              board.AddItem(world, w, h, NkString(path));
+Applications/NkRef/src/NkRef/main.cpp:662:              board.AddItem(world, clip.width, clip.height, NkString());
+Applications/NkRef/src/NkRef/main.cpp:689:              board.MoveSelected({dx / view.zoom, dy / view.zoom});
+Applications/NkRef/src/NkRef/main.cpp:694:              board.RemoveSelected(removed);
+Applications/NkRef/src/NkRef/main.cpp:727:              const int32 other = board.RaiseActive(up);
+Applications/NkRef/src/NkRef/main.cpp:1096:                                     board.BeginStroke(penR, penG, penB, penWidthPx / view.zoom, w);
+Applications/NkRef/src/NkRef/main.cpp:1191:                                             board.AppendStrokePoint(view.PixelToWorld({px, py}, vp), 2.0f / view.zoom);
+Applications/NkRef/src/NkRef/main.cpp:1239:                                     board.MirrorSelected(true);
+Applications/NkRef/src/NkRef/main.cpp:1242:                                     board.MirrorSelected(false);
+Applications/NkRef/src/NkRef/main.cpp:1266:                                     // « Pack » : rangement compact (sélection ≥ 2, sinon tout).
+Applications/NkRef/src/NkRef/main.cpp:1267:                                     board.Pack(16.0f);
+Applications/NkRef/src/NkRef/main.cpp:1328:                     board.Pack(16.0f);
+Applications/NkRef/src/NkRef/main.cpp:1391:                                     if (nkgui::Button(gui, "Pack (Ctrl+P)")) {
+Applications/NkRef/src/NkRef/main.cpp:1392:                                     board.Pack(16.0f);
+Applications/NkRef/src/NkRef/main.cpp:1426:                                     board.UndoStroke();
+Applications/NkRef/src/NkRef/main.cpp:1430:                                     board.ClearStrokes();
+
+
+Ce que le fichier garde :
+
+Commande :
+git --no-pager grep -n "NkRefSerialize" -- Applications/NkRef/src/NkRef
+
+Résultat :
+Applications/NkRef/src/NkRef/NkRefFile.h:96:    inline void NkRefSerialize(NkVector<uint8> &out, const NkRefBoard &board, const NkRefFileImage *images,
+Applications/NkRef/src/NkRef/main.cpp:893:              nkref::NkRefSerialize(out, board, imgs.Data(), view, darkTheme, showGrid);
+
+Après inspection de NkRefFile.h, j'ai constaté que le sérialiseur enregistre :
+- La position, l'échelle, la rotation, l'opacité et les miroirs des éléments.
+- Les dimensions et les données des images.
+- Les traits, leurs couleurs, leur épaisseur et leurs points.
+- La position et le zoom de la vue.
+- Le thème sombre.
+- L'affichage de la grille.
+
+
+L'étoile :
+
+Commande :
+git --no-pager grep -n "boardDirty = true" -- Applications/NkRef/src/NkRef/main.cpp
+
+Résultat :
+Applications/NkRef/src/NkRef/main.cpp:623:              boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:665:              boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:702:                      boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:735:                      boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1169:                                     boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1240:                                     boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1243:                                     boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1268:                                     boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1329:                     boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1393:                                     boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1427:                                     boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1431:                                     boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1438:                                             boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1440:                                             boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1442:                                             boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1577:                                     boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1645:                                             boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1647:                                     boardDirty = true;
+Applications/NkRef/src/NkRef/main.cpp:1649:                                     boardDirty = true;
+
+J'ai également recherché les propriétés des éléments :
+
+Commande :
+git --no-pager grep -n -E "it\.scale|it\.rotationDeg|it\.opacity|mirrorX|mirrorY" -- Applications/NkRef/src/NkRef/main.cpp
+
+Résultat :
+Applications/NkRef/src/NkRef/main.cpp:1113:                                                             grabScale = it.scale;
+Applications/NkRef/src/NkRef/main.cpp:1126:                                                             grabRotDeg = it.rotationDeg;
+Applications/NkRef/src/NkRef/main.cpp:1210:                                                     it.scale = s;
+Applications/NkRef/src/NkRef/main.cpp:1225:                                                     it.rotationDeg = rot;
+Applications/NkRef/src/NkRef/main.cpp:1437:                                     if (nkgui::SliderFloat(gui, "Opacite", it.opacity, 0.05f, 1.0f))
+Applications/NkRef/src/NkRef/main.cpp:1439:                                     if (nkgui::Checkbox(gui, "Miroir X (X)", it.mirrorX))
+Applications/NkRef/src/NkRef/main.cpp:1441:                                     if (nkgui::Checkbox(gui, "Miroir Y (Y)", it.mirrorY))
+Applications/NkRef/src/NkRef/main.cpp:1644:                                     if (nkgui::SliderFloat(gui, "Opacite", it.opacity, 0.05f, 1.0f))
+Applications/NkRef/src/NkRef/main.cpp:1646:                                     if (nkgui::Checkbox(gui, "Miroir X (X)", it.mirrorX))
+Applications/NkRef/src/NkRef/main.cpp:1648:                                     if (nkgui::Checkbox(gui, "Miroir Y (Y)", it.mirrorY))
