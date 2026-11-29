@@ -1,0 +1,3 @@
+distinguishes : save OK (true), change FAILED (false)
+since the save : touch 150, backup 150, window 0, before leaving : yes
+since the change : touch 150, backup 209, window 59, before leaving : no
