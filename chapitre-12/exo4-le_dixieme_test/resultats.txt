@@ -1,0 +1,14 @@
+@"
+1. Aucune modification OK
+2. Pas de sauvegarde avant intervalle OK
+3. Sauvegarde a l'intervalle OK
+4. Pas de repetition sans modification OK
+5. Modification apres longue attente OK
+6. Saved annule la sauvegarde en attente OK
+7. Sauvegarde differente du document OK
+8. Sauvegarde a cote du document OK
+9. Sauvegarde d'une planche sans nom OK
+10. Un temps negatif est ignore OK
+
+TOUS LES TESTS PASSENT
+"@ | Set-Content -Encoding utf8 ".\resultats.txt"

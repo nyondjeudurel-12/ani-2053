@@ -1,0 +1,10 @@
+@"
+Le dixième test :
+Le dixième test vérifie qu'un temps négatif passé à Tick() est ignoré. Il est différent des neuf premiers tests, car il vérifie la résistance du composant face à une valeur de temps invalide.
+
+Il passait du premier coup :
+oui
+
+La décision :
+Le test passe dès la première exécution. Le composant ignore correctement les valeurs négatives et ne fait pas reculer son compteur de temps. Le comportement attendu est donc respecté. Aucune correction du code ni du test n'a été nécessaire après cette exécution.
+"@ | Set-Content -Encoding utf8 ".\decision.txt"
