@@ -11,11 +11,12 @@ int main()
     int nombreDescendre = 0;
     int nombreContourner = 0;
     int nombreChercher = 0;
-    int nombreHonnêtes = 0;
+    int nombreHonnetes = 0;
 
     for (int i = 0; i < n; ++i)
     {
         string nom;
+        string etiquette;
         string droit;
         string temoin;
         string genre;
@@ -27,21 +28,22 @@ int main()
         int livraison;
         int fichiers;
 
-        // Lire les informations du défaut.
+        // Lire le nom et les informations du défaut.
         cin >> nom;
-        cin >> droit >> droit;
-        cin >> temoin >> temoin;
-        cin >> genre >> genre;
-        cin >> correction >> correction;
-        cin >> livraison >> livraison;
-        cin >> fichiers >> fichiers;
-        cin >> commentaire >> commentaire;
-        cin >> reversible >> reversible;
-        cin >> retrait >> retrait;
+
+        cin >> etiquette >> droit;
+        cin >> etiquette >> temoin;
+        cin >> etiquette >> genre;
+        cin >> etiquette >> correction;
+        cin >> etiquette >> livraison;
+        cin >> etiquette >> fichiers;
+        cin >> etiquette >> commentaire;
+        cin >> etiquette >> reversible;
+        cin >> etiquette >> retrait;
 
         string decision;
 
-        // Appliquer les règles de décision dans le bon ordre.
+        // Déterminer la décision en respectant l'ordre des règles.
         if (droit == "NON")
         {
             decision = "CONTOURNER";
@@ -61,7 +63,7 @@ int main()
 
         cout << nom << " " << decision;
 
-        // Compter et évaluer les décisions de contournement.
+        // Évaluer la qualité uniquement en cas de contournement.
         if (decision == "CONTOURNER" ||
             decision == "CONTOURNER_ET_TICKET")
         {
@@ -85,13 +87,13 @@ int main()
             else
             {
                 qualite = "HONNETE";
-                ++nombreHonnêtes;
+                ++nombreHonnetes;
             }
 
             cout << " " << qualite;
         }
 
-        // Annoncer les défauts de conception, sauf si l'on cherche.
+        // Annoncer les défauts de conception, sauf pour CHERCHER.
         if (genre == "CONCEPTION" && decision != "CHERCHER")
         {
             cout << " ANNONCER";
@@ -99,7 +101,7 @@ int main()
 
         cout << '\n';
 
-        // Compter les autres décisions.
+        // Compter les décisions qui ne sont pas des contournements.
         if (decision == "DESCENDRE")
         {
             ++nombreDescendre;
@@ -114,7 +116,7 @@ int main()
     cout << "DESCENDRE " << nombreDescendre << '\n';
     cout << "CONTOURNER " << nombreContourner << '\n';
     cout << "CHERCHER " << nombreChercher << '\n';
-    cout << "HONNETES " << nombreHonnêtes << '\n';
+    cout << "HONNETES " << nombreHonnetes << '\n';
 
     return 0;
 }
