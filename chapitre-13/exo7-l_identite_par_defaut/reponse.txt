@@ -1,0 +1,27 @@
+**L'identité est-elle exacte :**
+
+Non. L'identité n'est pas parfaitement exacte en calcul flottant. Certains points présentent un petit écart à cause des imprécisions des nombres flottants. Cependant, l'écart maximal reste inférieur à 0,001 pixel pour les quatre résolutions testées.
+
+**Ce que le test autorise :**
+
+On peut affirmer que la projection de la vue par défaut respecte une précision inférieure à 0,001 pixel pour les quatre résolutions testées :
+- 800 × 600 ;
+- 1280 × 720 ;
+- 1920 × 1080 ;
+- 333 × 217.
+
+Le test montre également qu'une vue agrandie deux fois est bien détectée. Dans ce cas, l'écart maximal atteint 400 pixels.
+
+**Ce que le test ne prouve pas :**
+
+Ce test ne prouve pas que l'identité est parfaitement exacte pour toutes les résolutions et toutes les configurations possibles. Il ne vérifie pas non plus toutes les rotations, toutes les tailles de vue ou tous les cas d'utilisation du moteur.
+
+**Avertissements du moteur :**
+
+La compilation signale trois avertissements dans le fichier `NkRenderer2DTypes.cpp` :
+
+- La variable `half_w` est déclarée mais n'est pas utilisée.
+- La variable `half_h` est déclarée mais n'est pas utilisée.
+- La fonction `MatIdentity` est définie mais n'est pas utilisée.
+
+Ces avertissements proviennent du code du moteur. Je n'ai pas modifié ce fichier.
