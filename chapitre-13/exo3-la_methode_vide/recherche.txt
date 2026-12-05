@@ -1,0 +1,33 @@
+Commit étudié : 0d50a971f
+
+Dépôt étudié : Nkentseu
+
+Commande de recherche :
+git grep -l -P 'override\b' 0d50a971f -- "*.h" "*.hpp" "*.cpp"
+
+Expression régulière utilisée pour repérer les méthodes override dont le corps est vide :
+(?s)\boverride\b[^{};]*\{\s*\}
+
+Script PowerShell utilisé pour compter les correspondances :
+
+$commit = "0d50a971f"
+$fichiers = git grep -l -P 'override\b' $commit -- "*.h" "*.hpp" "*.cpp"
+$correspondances = @()
+
+foreach ($fichier in $fichiers) {
+    $contenu = git show "${commit}:$fichier" | Out-String
+    $trouvailles = [regex]::Matches(
+        $contenu,
+        '(?s)\boverride\b[^{};]*\{\s*\}'
+    )
+
+    foreach ($trouvaille in $trouvailles) {
+        $correspondances += $trouvaille.Value
+    }
+}
+
+$correspondances.Count
+
+Nombre de méthodes vides : environ 30 (ESTIMATION NON CONFIRMÉE).
+
+Note : le nombre indiqué est une estimation et non un comptage vérifié. Le script ci-dessus permet d'obtenir le nombre exact sur le commit étudié. La recherche par expression régulière donne des candidates ; une vérification du code reste nécessaire pour écarter d'éventuels faux positifs.

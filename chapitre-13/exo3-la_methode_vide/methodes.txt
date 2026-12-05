@@ -1,0 +1,14 @@
+Applications/ConquerorLab/include/Conqueror/ConquerorLog.h:163 NkcLogBridgeSink::Flush() SUSPECTE MUETTE
+
+Applications/NKCode/src/NKCode/Project/NkLogSink.h:62 NkOutputSink::Flush() JUSTIFIEE COMMENTEE
+
+Applications/NKCode/src/NKCode/Project/NkLogSink.h:65 NkOutputSink::SetFormatter() JUSTIFIEE COMMENTEE
+
+Kernel/Runtime/NKCamera/src/NKCamera/Backend/NkNoopCameraBackend.h:12 NkNoopCameraBackend::Shutdown() JUSTIFIEE COMMENTEE
+
+Kernel/Runtime/NKCamera/src/NKCamera/Backend/NkNoopCameraBackend.h:35 NkNoopCameraBackend::SetFrameCallback() JUSTIFIEE COMMENTEE
+
+
+La plus suspecte : NkcLogBridgeSink::Flush(). Cette méthode est vide alors que l'interface NkISink prévoit une opération Flush destinée à forcer l'écriture des messages en attente. La méthode Log() transmet les messages avec NkcLogWrite(), ce qui peut rendre un Flush séparé inutile si l'écriture est immédiate. Toutefois, sans vérifier précisément le comportement de NkcLogWrite(), je ne peux pas affirmer que l'absence de Flush est entièrement justifiée. C'est donc la méthode que je vérifierais en priorité.
+
+Ce que j'ai lu pour trancher : j'ai consulté la classe NkcLogBridgeSink et sa méthode Log(), ainsi que l'interface NkISink et la description de Flush(). J'ai aussi étudié NkOutputSink : ses messages sont ajoutés à GlobalLogBuffer(), et les commentaires indiquent que le sink utilise un tampon et ne possède pas de formatter ni de pattern propres. Enfin, j'ai consulté le contrat NKICameraBackend et l'implémentation NkNoopCameraBackend. Le fichier présente explicitement ce dernier comme un backend fictif destiné aux serveurs, aux tests et aux plateformes non prises en charge. Dans ce contexte, l'absence d'arrêt matériel et de réception de callbacks est cohérente avec son rôle.
