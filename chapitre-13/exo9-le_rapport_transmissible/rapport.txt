@@ -1,0 +1,22 @@
+﻿commit : 0d50a971f
+
+Le symptôme :
+La documentation de NkThreadPool indique que les tâches de priorité haute doivent être traitées avant les tâches de priorité basse. Pourtant, le code de EnqueuePriority transmet simplement la tâche à Enqueue et ignore le paramètre priority.
+
+Le témoin :
+J'ai créé un test avec un seul worker et un sémaphore initialisé à zéro. Une première tâche bloque le worker jusqu'à ce que les deux tâches de test soient soumises. J'ai ensuite effectué deux essais en inversant leur ordre de soumission.
+
+Résultats observés :
+basse soumise en premier : obtenu basse puis haute, attendu haute puis basse ECHEC
+haute soumise en premier : obtenu haute puis basse, attendu haute puis basse OK
+
+Le premier essai montre que la tâche basse n'est pas dépassée par la tâche haute. Le deuxième montre que l'ordre d'exécution correspond à l'ordre de soumission.
+
+Ce que j'ai éliminé :
+L'utilisation de plusieurs workers, qui aurait pu rendre l'ordre d'exécution imprévisible. J'ai également empêché le worker de commencer les deux tâches de test avant leur soumission complète grâce au sémaphore.
+
+Ce que je soupçonne :
+La priorité n'est actuellement pas prise en compte dans l'ordonnancement. Le résultat est cohérent avec l'implémentation observée : EnqueuePriority appelle Enqueue sans utiliser la valeur de priority.
+
+Ce que je n'ai pas vérifié :
+Je n'ai pas testé plusieurs workers, un grand nombre de tâches, les priorités normales ou les limites de priorité sur différentes plateformes. Je n'ai pas non plus vérifié le comportement sous forte charge ou lors de soumissions concurrentes.
