@@ -17,17 +17,16 @@ int main() {
     // Lire les dimensions de la fenêtre.
     cin >> motFenetre >> largeur >> hauteur;
 
-    string motVue;
-    string motZoom;
+    string motVue, motZoom;
     int cx, cy, zoom;
 
-    // Lire le centre de la caméra et son zoom.
+    // Lire les paramètres de la caméra.
     cin >> motVue >> cx >> cy >> motZoom >> zoom;
 
     int n;
     cin >> n;
 
-    int repar es = 0;
+    int repares = 0;
     int casses = 0;
     int intacts = 0;
 
@@ -42,23 +41,25 @@ int main() {
         int apresX, apresY;
         int vouluX, vouluY;
 
-        // Déterminer la position donnée au moteur.
         if (genre == "MONDE") {
+            // L'appelant donne directement une position dans le monde.
             avantX = x;
             avantY = y;
 
-            // La position voulue est la projection du point monde.
+            // La position voulue est sa projection.
             projeter(x, y, cx, cy, zoom, largeur, hauteur,
                      vouluX, vouluY);
+
         } else if (genre == "MAIN") {
-            // L'appelant a déjà effectué la projection.
+            // L'appelant a déjà projeté la position.
             projeter(x, y, cx, cy, zoom, largeur, hauteur,
                      avantX, avantY);
 
             vouluX = avantX;
             vouluY = avantY;
+
         } else {
-            // Un objet ECRAN possède une position fixe souhaitée.
+            // Un objet ECRAN doit rester à sa position fixe.
             avantX = x;
             avantY = y;
 
@@ -66,10 +67,11 @@ int main() {
             vouluY = y;
         }
 
-        // Après la correction, le moteur projette tout ce qu'il reçoit.
+        // Après correction, le moteur projette la position reçue.
         projeter(avantX, avantY, cx, cy, zoom, largeur, hauteur,
                  apresX, apresY);
 
+        // Comparer les positions avant et après à la position voulue.
         bool justeAvant = (avantX == vouluX && avantY == vouluY);
         bool justeApres = (apresX == vouluX && apresY == vouluY);
 
@@ -92,8 +94,8 @@ int main() {
              << " " << statut << '\n';
     }
 
-    // Afficher le bilan final.
-    cout << "REPARES " << repar es << '\n';
+    // Afficher les statistiques finales.
+    cout << "REPARES " << repares << '\n';
     cout << "CASSES " << casses << '\n';
     cout << "INTACTS " << intacts << '\n';
 
