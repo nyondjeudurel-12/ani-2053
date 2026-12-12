@@ -1,0 +1,40 @@
+Commit observé : `0d50a971f`
+
+Temps passé : 10 minutes 46 secondes.
+
+## Les quatre portes
+
+**Le fichier de projet :**
+
+Le fichier `GemCrush.jenga` déclare une application fenêtrée en C++17, avec plusieurs dépendances du moteur NKentseu. Il prévoit plusieurs plateformes, notamment Windows, Linux, macOS, Android, iOS, HarmonyOS et Web. La version déclarée est 0.1.0.
+
+**Le main :**
+
+Le fichier `src/main.cpp` centralise le démarrage de l'application, la gestion des écrans, les entrées clavier, souris et tactile, ainsi que la boucle principale. Il contient aussi une partie des règles du jeu et une fonction `RunSelfTest()` qui regroupe huit cas de test.
+
+**Les en-têtes :**
+
+Les en-têtes séparent plusieurs responsabilités : `NkGem.h` décrit les gemmes, `NkGemBoard.h` gère le plateau, `NkGemLevels.h` définit les niveaux et leur progression, et `NkMatchFinder.h` recherche les combinaisons. Le dossier `Ui` regroupe l'apparence des gemmes, l'audio, l'interface et les écrans.
+
+**Les tests :**
+
+Je n'ai trouvé aucun fichier de test séparé en recherchant les noms contenant test, spec, check ou selftest. Cependant, `main.cpp` contient huit cas dans `RunSelfTest()`. Je n'ai pas exécuté ces tests : je ne peux donc pas confirmer leur réussite.
+
+## Le rapport règles/glue
+
+Le comptage des lignes donne :
+
+- Règles (fichiers de `src/Gemcrush`, hors `Ui`) : 2469 lignes.
+- Glue (`src/main.cpp` et le dossier `Ui`) : 3763 lignes.
+
+**Le rapport règles/glue : 2469 / 3763**
+
+La partie glue est donc plus volumineuse que la partie règles. De plus, certaines règles du jeu restent présentes dans `main.cpp`, la séparation des responsabilités n'est donc pas totale.
+
+## Ce que je sais :
+
+Je sais que GemCrush est un jeu de type Candy Crush, organisé autour d'un plateau, de gemmes, de niveaux et de plusieurs écrans. Je sais aussi que le projet prévoit plusieurs plateformes et possède huit cas de test intégrés dans `main.cpp`.
+
+## Ce que j'ignore encore :
+
+Je ne sais pas si les huit tests réussissent réellement, car je ne les ai pas exécutés. Je ne sais pas non plus si toutes les plateformes déclarées fonctionnent correctement sur leurs appareils respectifs.
