@@ -1,0 +1,44 @@
+commit : 00ae3c56
+
+Les modules composés :
+- NKCanvas
+- NKGui
+- NKEvent
+- NKContainers
+- NKLogger
+- NKCore
+- NKMath
+
+Les commandes :
+- `git log -1 --format=%h`
+- `git grep -n "#include" -- Applications/NkEchecs/src`
+- `git grep -n -E "Contains|ContainsPoint|PointInRect|IsInside|InRect|Point.*Rect|Rect.*Point" -- Kernel`
+- `git grep -n -E "ScreenTo|PointTo|To.*Coord|Coord.*To|WorldTo|CentrerDans" -- Kernel`
+- `git grep -n "NkTexteLargeur" -- Kernel`
+- `git grep -n "NkTexteDansBoite" -- Kernel`
+- `git grep -n "NkTexte" -- Kernel`
+
+Ce que j'ai comparé :
+
+1. NkDansRect :
+Cette fonction vérifie si un point se trouve dans un rectangle. Les bornes gauche et haute sont incluses, tandis que les bornes droite et basse sont exclues. Ma recherche dans Kernel n'a pas trouvé de fonction équivalente. Les fonctions Contains trouvées dans NKContainers servent à rechercher des éléments dans des structures de données et ne réalisent pas le même travail.
+
+2. CaseSous :
+Cette fonction transforme une position à l'écran en coordonnées de ligne et de colonne de l'échiquier. Elle vérifie également que le point se trouve dans le plateau. La recherche a trouvé WorldToScreen dans NKMath, mais cette fonction transforme une position 3D en position écran. Son comportement est différent.
+
+3. Les fonctions de texte :
+MesurerW appelle directement NkTexteLargeur.
+Texte appelle directement NkTexte.
+TexteDansBoite appelle directement NkTexteDansBoite.
+Les fonctions originales se trouvent dans NKCanvas/App/NkCanvasTexte.h. Elles réalisent déjà la mesure et le dessin du texte. NkEchecs utilise donc des relais au lieu de réécrire leur fonctionnement.
+
+4. Calculer :
+La fonction de géométrie de NkEchecs utilise également NkMath::NkCentrerDans pour centrer plusieurs rectangles dans une région. Le calcul complet de la disposition reste propre à l'interface du jeu.
+
+Ce que NkEchecs réécrit :
+NkEchecs possède ses propres calculs de géométrie de l'échiquier, la détection des cases et le test d'appartenance à un rectangle. Ces fonctions répondent aux besoins particuliers du jeu. Les recherches effectuées n'ont pas permis d'identifier des équivalents directs dans les modules du moteur.
+
+Mon verdict :
+TIENT_AVEC_RESERVE
+
+La promesse est globalement respectée pour les fonctions générales de texte et certaines opérations géométriques, qui sont déjà fournies par les modules du moteur. Cependant, NkEchecs conserve des fonctions spécifiques au jeu, notamment la détection des cases et le test des rectangles. Les recherches effectuées n'ont pas démontré que ces fonctions étaient déjà disponibles sous une autre forme dans les modules.
