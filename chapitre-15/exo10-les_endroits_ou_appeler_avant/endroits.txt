@@ -1,0 +1,16 @@
+commit : 0d50a971f
+
+La commande : git grep -n "boardDirty = true" -- Applications/NkRef
+
+Les sites : 19
+
+Avec Avant : 623, 665, 702, 735, 1240, 1243, 1268, 1329, 1393, 1427, 1431, 1438, 1440, 1442, 1577, 1645, 1647, 1649
+
+Sans Avant : aucun
+
+Avec un numero de geste : 1169
+
+Ce que l'instantane ne couvre pas :
+L'instantané copie les éléments de la planche (items) et l'élément actif (active), mais il ne copie pas les traits dessinés (strokes). Il ne permet donc pas de restaurer correctement les modifications des traits, notamment leur suppression avec UndoStroke (ligne 1427) ou leur suppression totale avec ClearStrokes (ligne 1431). Il faudrait ajouter strokes à l'instantané. Le compteur interne mNextId n'est pas non plus inclus.
+
+Mon verdict : LISTES_DIFFERENTES — L'instantané actuel ne couvre pas toutes les données de la planche. Il copie les éléments et l'élément actif, mais pas les traits dessinés. Il faut donc étendre l'instantané pour pouvoir restaurer complètement la planche.
