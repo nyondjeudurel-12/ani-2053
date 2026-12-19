@@ -1,0 +1,7 @@
+﻿commit : 00ae3c56
+
+La conversion : Le moteur convertit les coordonnées Z_UP vers Y_UP selon la transformation (x, y, z) -> (x, z, -y). Ainsi, le sommet (0, 0, 2) devient (0, 2, 0).
+
+Le symptome : Sans conversion, un modèle conçu avec Z_UP risque d'apparaître couché ou tourné, car le moteur utilise Y comme axe vertical.
+
+Sans lire le fichier : On peut observer l'orientation du modèle dans la capture et repérer quel axe pointe vers le haut : Y ou Z.
