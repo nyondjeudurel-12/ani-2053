@@ -1,0 +1,77 @@
+[2026-12-12 22:51:26.189] [INF] [default] [NkFontEmbedded.cpp:20479 in AddToAtlas] -> [NkFontEmbedded] Police 'Inter' chargee : 21px
+
+[2026-12-12 22:51:26.198] [INF] [default] [NkFontAtlas.cpp:803 in Build] -> [NkFontAtlas] Build():1381 glyphes rasterises, atlas 2048x2048, 2073 points non nuls
+
+[2026-12-12 22:51:26.207] [INF] [default] [NkFontEmbedded.cpp:20479 in AddToAtlas] -> [NkFontEmbedded] Police 'Inter' chargee : 17px
+
+[2026-12-12 22:51:26.215] [INF] [default] [NkFontAtlas.cpp:803 in Build] -> [NkFontAtlas] Build():1381 glyphes rasterises, atlas 1024x1024, 1445 points non nuls
+
+[2026-12-12 22:51:26.224] [INF] [default] [NkFontEmbedded.cpp:20479 in AddToAtlas] -> [NkFontEmbedded] Police 'Inter' chargee : 13px
+
+[2026-12-12 22:51:26.232] [INF] [default] [NkFontAtlas.cpp:803 in Build] -> [NkFontAtlas] Build():1381 glyphes rasterises, atlas 1024x1024, 943 points non nuls
+
+[2026-12-12 22:51:26.241] [INF] [default] [NkAppFonts.h:25 in NkLoadFallbackFonts] -> [NKCode] polices de repli : C:/Users/nyond/AppData/Local/Programs/NKCode/data/fonts/
+
+[2026-12-12 22:51:26.273] [WRN] [default] [NkContextFactory.cpp:46 in Create] -> [NkContextFactory][DBG] Create begin api=DirectX 11
+[2026-12-12 22:51:26.274] [INF] [default] [NkGpuPolicy.cpp:114 in ApplyPreContext] -> [NkGpuPolicy] api=DirectX 11 pref=Default vendor=Any adapterIndex=-1
+[2026-12-12 22:51:26.274] [WRN] [default] [NkContextFactory.cpp:95 in Create] -> [NkContextFactory][DBG] Context allocated ptr=0x21f917c2ef8
+[2026-12-12 22:51:26.274] [WRN] [default] [NkContextFactory.cpp:97 in Create] -> [NkContextFactory][DBG] Initialize begin
+[2026-12-12 22:51:26.744] [INF] [default] [NkDX11Context.cpp:208 in CreateDeviceAndSwapchain] -> [NkDX11] D3D11CreateDevice OK with 11_1+ (chosen FL=0xB100)
+
+[2026-12-12 22:51:26.744] [INF] [default] [NkDX11Context.cpp:249 in CreateDeviceAndSwapchain] -> [NkDX11] Using adapter #0 "NVIDIA Quadro M4000M" vendor=0x10DE device=0x13F9
+
+[2026-12-12 22:51:26.747] [INF] [default] [NkDX11Context.cpp:276 in CreateDeviceAndSwapchain] -> [NkDX11] Device+Swapchain OK (feature level B100, VRAM 4040 MB)
+
+[2026-12-12 22:51:26.749] [INF] [default] [NkDX11Context.cpp:144 in Initialize] -> [NkDX11] Ready a?" DirectX 11 | VRAM 4040 MB
+
+[2026-12-12 22:51:26.749] [WRN] [default] [NkContextFactory.cpp:103 in Create] -> [NkContextFactory][DBG] Initialize success
+[2026-12-12 22:51:26.749] [INF] [default] [NkContextFactory.cpp:105 in Create] -> [NkContextFactory] Context created: DirectX 11
+
+[2026-12-12 22:51:26.749] [INF] [default] [NkRenderer2DFactory.cpp:39 in Create] -> [NkRenderer2DFactory] Creating 2D renderer for API: DirectX 11
+[2026-12-12 22:51:26.759] [INF] [default] [NkDX11Renderer2D.cpp:337 in Initialize] -> [NkDX11-2D] Initialized
+[2026-12-12 22:51:26.759] [INF] [default] [NkRenderer2DFactory.cpp:102 in Create] -> [NkRenderer2DFactory] 2D renderer created: DirectX 11
+[2026-12-12 22:51:26.770] [INF] [default] [NkFontEmbedded.cpp:20479 in AddToAtlas] -> [NkFontEmbedded] Police 'Inter' chargee : 16px
+
+[2026-12-12 22:51:26.778] [INF] [default] [NkFontEmbedded.cpp:20479 in AddToAtlas] -> [NkFontEmbedded] Police 'DejaVuSansMono' chargee : 16px
+
+[2026-12-12 22:51:26.780] [INF] [default] [NkFontAtlas.cpp:294 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:/Users/nyond/AppData/Local/Programs/NKCode/data/fonts/NotoSans-Regular.ttf(569208o)
+
+[2026-12-12 22:51:26.846] [INF] [default] [NkFontAtlas.cpp:803 in Build] -> [NkFontAtlas] Build():3535 glyphes rasterises, atlas 1024x1024, 1363 points non nuls
+
+[2026-12-12 22:51:26.866] [INF] [default] [NkFontEmbedded.cpp:20479 in AddToAtlas] -> [NkFontEmbedded] Police 'DejaVuSansMono' chargee : 15px
+
+[2026-12-12 22:51:26.903] [INF] [default] [NkFontAtlas.cpp:803 in Build] -> [NkFontAtlas] Build():2045 glyphes rasterises, atlas 1024x1024, 742 points non nuls
+
+[2026-12-12 22:51:26.924] [INF] [default] [NkFontEmbedded.cpp:20479 in AddToAtlas] -> [NkFontEmbedded] Police 'DejaVuSansMono' chargee : 15px
+
+[2026-12-12 22:51:26.964] [INF] [default] [NkFontAtlas.cpp:803 in Build] -> [NkFontAtlas] Build():2045 glyphes rasterises, atlas 1024x1024, 742 points non nuls
+
+[2026-12-12 22:51:26.998] [INF] [default] [: in ] -> [nkcode] dossier de l'executable : C:/Users/nyond/AppData/Local/Programs/NKCode
+[2026-12-12 22:51:27.001] [INF] [default] [: in ] -> [nkcode] emplacement : C:\Users\nyond\AppData\Local\NKCode\emplacement.cfg (deja a jour)
+[2026-12-12 22:51:27.001] [INF] [default] [: in ] -> [nkcode] Jenga EMBARQUE actif (aucun Python systeme requis)
+[2026-12-12 22:51:27.016] [INF] [default] [: in ] -> [nkcode] constructions : Jenga embarque, dans NKCode (aucun Python a installer)
+[2026-12-12 22:51:27.018] [INF] [default] [NkAppIcons.h:238 in NkChargerJeuIcones] -> [NKCode] textures (logo, icones) : C:/Users/nyond/AppData/Local/Programs/NKCode/data/textures/
+
+[2026-12-12 22:51:27.184] [INF] [default] [NkAppIcons.h:252 in NkChargerJeuIcones] -> [NKCode] jeu d'icones ? actuel ? (Actuel) catalogue : C:/Users/nyond/AppData/Local/Programs/NKCode/data/textures/icon/
+
+[2026-12-12 22:51:27.184] [INF] [default] [NkAppIcons.h:252 in NkChargerJeuIcones] -> [NKCode] jeu d'icones ? pastilles ? (Pastilles) integre : C:/Users/nyond/AppData/Local/Programs/NKCode/data/extensions/pastilles/
+
+[2026-12-12 22:51:27.184] [INF] [default] [NkAppIcons.h:252 in NkChargerJeuIcones] -> [NKCode] jeu d'icones ? trait ? (Trait) installe : C:/Users/nyond/AppData/Roaming/NKCode/extensions/trait/
+
+[2026-12-12 22:51:30.812] [INF] [default] [: in ] -> [flags] fichier seul (sans workspace Jenga) : C:/Users/nyond/AppData/Local/Programs/NKCode/tools/compilers/llvm-mingw/bin/clang++.exe
+[2026-12-12 22:51:31.541] [INF] [default] [: in ] -> [term] nouveau terminal: Windows PowerShell
+[2026-12-12 22:51:31.676] [INF] [default] [NkFontEmbedded.cpp:20479 in AddToAtlas] -> [NkFontEmbedded] Police 'Inter' chargee : 15px
+
+[2026-12-12 22:51:31.684] [INF] [default] [NkFontEmbedded.cpp:20479 in AddToAtlas] -> [NkFontEmbedded] Police 'DejaVuSansMono' chargee : 15px
+
+[2026-12-12 22:51:31.685] [INF] [default] [NkFontAtlas.cpp:294 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:/Users/nyond/AppData/Local/Programs/NKCode/data/fonts/NotoSans-Regular.ttf(569208o)
+
+[2026-12-12 22:51:31.706] [INF] [default] [NkFontAtlas.cpp:803 in Build] -> [NkFontAtlas] Build():3535 glyphes rasterises, atlas 2048x2048, 2521 points non nuls
+
+[2026-12-12 22:51:31.849] [INF] [default] [: in ] -> [term] demarre dans: C:\Users\nyond
+[2026-12-12 22:52:48.661] [INF] [default] [NkEditorShell.cpp:229 in NkGelBilanSession] -> [gel] NKCode - IDE (Jenga) : 0 episode(s) signale(s) ; pire masquage continu de la session 100 image(s) (1682.32 ms), porte(s) O(souris sur popup)+R(saisie reservee)
+[2026-12-12 22:52:48.661] [INF] [default] [NkEditorShell.cpp:1385 in Run] -> [entree] NKCode - IDE (Jenga) : 1 transition(s) de bouton arrivee(s) entre deux images et rendue(s) a l'image suivante (aucune perdue)
+[2026-12-12 22:52:48.662] [INF] [default] [NkEditorShell.cpp:1392 in Run] -> [repos] NKCode - IDE (Jenga) : 1439 image(s) a pleine cadence, 564 image(s) de repos en 81.1133 s
+[2026-12-12 22:52:48.715] [INF] [default] [NkDX11Renderer2D.cpp:540 in Shutdown] -> [NkDX11-2D] Shutdown
+[2026-12-12 22:52:48.735] [INF] [default] [NkDX11Context.cpp:431 in Shutdown] -> [NkDX11] Shutdown OK
+

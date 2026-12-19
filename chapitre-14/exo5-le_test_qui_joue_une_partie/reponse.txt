@@ -1,0 +1,10 @@
+commit : 00ae3c56e
+
+Ce que le banc vérifie déjà :
+Le banc teste les règles importantes des dames : la position initiale, la prise obligatoire, la rafle maximale, la prise en arrière, les déplacements des pions, la dame volante, la promotion et la défaite d'un camp bloqué. Il vérifie aussi une partie avec des coups pseudo-aléatoires, sans coup refusé et avec au moins 20 tours. Il contrôle également certains éléments de mise en page.
+
+Ce que mon test ajoute :
+Mon test joue une partie en choisissant toujours le premier coup légal. Il vérifie que tous les coups sont acceptés, que la partie se termine en moins de 1000 coups, que le camp au trait n'a plus de coup légal et que le gagnant est l'autre camp. Il rejoue ensuite une nouvelle partie et vérifie que le nombre de coups est identique.
+
+Ce qu'il ne protège pas :
+Mon test ne vérifie pas séparément toutes les règles particulières déjà testées par le banc. Il ne teste pas non plus la mise en page. La comparaison des deux parties porte uniquement sur le nombre de coups, pas sur l'ensemble des positions du plateau. Enfin, il ne teste qu'une seule stratégie : choisir le premier coup légal.

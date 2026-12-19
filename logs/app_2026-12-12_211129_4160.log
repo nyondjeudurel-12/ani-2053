@@ -1,0 +1,113 @@
+[2026-12-12 21:11:29.400] [INF] [default] [: in ] -> [nkcode] instance : aucune fenetre n'ecoute pour ? C:/Users/nyond/OneDrive/Desktop/ALL REPOS/ani-2053 ? : une nouvelle fenetre s'ouvre
+[2026-12-12 21:11:29.430] [INF] [default] [NkFontEmbedded.cpp:20479 in AddToAtlas] -> [NkFontEmbedded] Police 'Inter' chargee : 21px
+
+[2026-12-12 21:11:29.439] [INF] [default] [NkFontAtlas.cpp:790 in Build] -> [NkFontAtlas] Build():1381 glyphes rasterises, atlas 2048x2048, 2073 points non nuls
+
+[2026-12-12 21:11:29.447] [INF] [default] [NkFontEmbedded.cpp:20479 in AddToAtlas] -> [NkFontEmbedded] Police 'Inter' chargee : 17px
+
+[2026-12-12 21:11:29.456] [INF] [default] [NkFontAtlas.cpp:790 in Build] -> [NkFontAtlas] Build():1381 glyphes rasterises, atlas 1024x1024, 1445 points non nuls
+
+[2026-12-12 21:11:29.463] [INF] [default] [NkFontEmbedded.cpp:20479 in AddToAtlas] -> [NkFontEmbedded] Police 'Inter' chargee : 13px
+
+[2026-12-12 21:11:29.471] [INF] [default] [NkFontAtlas.cpp:790 in Build] -> [NkFontAtlas] Build():1381 glyphes rasterises, atlas 1024x1024, 943 points non nuls
+
+[2026-12-12 21:11:29.482] [INF] [default] [NkAppFonts.h:25 in NkLoadFallbackFonts] -> [NKCode] polices de repli : C:/Users/nyond/AppData/Local/Programs/NKCode/data/fonts/
+
+[2026-12-12 21:11:29.506] [WRN] [default] [NkContextFactory.cpp:46 in Create] -> [NkContextFactory][DBG] Create begin api=DirectX 11
+[2026-12-12 21:11:29.506] [INF] [default] [NkGpuPolicy.cpp:114 in ApplyPreContext] -> [NkGpuPolicy] api=DirectX 11 pref=Default vendor=Any adapterIndex=-1
+[2026-12-12 21:11:29.507] [WRN] [default] [NkContextFactory.cpp:95 in Create] -> [NkContextFactory][DBG] Context allocated ptr=0x1daa7d15c88
+[2026-12-12 21:11:29.507] [WRN] [default] [NkContextFactory.cpp:97 in Create] -> [NkContextFactory][DBG] Initialize begin
+[2026-12-12 21:11:29.969] [INF] [default] [NkDX11Context.cpp:208 in CreateDeviceAndSwapchain] -> [NkDX11] D3D11CreateDevice OK with 11_1+ (chosen FL=0xB100)
+
+[2026-12-12 21:11:29.969] [INF] [default] [NkDX11Context.cpp:249 in CreateDeviceAndSwapchain] -> [NkDX11] Using adapter #0 "NVIDIA Quadro M4000M" vendor=0x10DE device=0x13F9
+
+[2026-12-12 21:11:29.972] [INF] [default] [NkDX11Context.cpp:276 in CreateDeviceAndSwapchain] -> [NkDX11] Device+Swapchain OK (feature level B100, VRAM 4040 MB)
+
+[2026-12-12 21:11:29.974] [INF] [default] [NkDX11Context.cpp:144 in Initialize] -> [NkDX11] Ready a?" DirectX 11 | VRAM 4040 MB
+
+[2026-12-12 21:11:29.974] [WRN] [default] [NkContextFactory.cpp:103 in Create] -> [NkContextFactory][DBG] Initialize success
+[2026-12-12 21:11:29.974] [INF] [default] [NkContextFactory.cpp:105 in Create] -> [NkContextFactory] Context created: DirectX 11
+
+[2026-12-12 21:11:29.974] [INF] [default] [NkRenderer2DFactory.cpp:39 in Create] -> [NkRenderer2DFactory] Creating 2D renderer for API: DirectX 11
+[2026-12-12 21:11:29.985] [INF] [default] [NkDX11Renderer2D.cpp:317 in Initialize] -> [NkDX11-2D] Initialized
+[2026-12-12 21:11:29.985] [INF] [default] [NkRenderer2DFactory.cpp:102 in Create] -> [NkRenderer2DFactory] 2D renderer created: DirectX 11
+[2026-12-12 21:11:29.994] [INF] [default] [NkFontEmbedded.cpp:20479 in AddToAtlas] -> [NkFontEmbedded] Police 'Inter' chargee : 16px
+
+[2026-12-12 21:11:30.001] [INF] [default] [NkFontEmbedded.cpp:20479 in AddToAtlas] -> [NkFontEmbedded] Police 'DejaVuSansMono' chargee : 16px
+
+[2026-12-12 21:11:30.005] [INF] [default] [NkFontAtlas.cpp:293 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:/Users/nyond/AppData/Local/Programs/NKCode/data/fonts/NotoSans-Regular.ttf(569208o)
+
+[2026-12-12 21:11:30.070] [INF] [default] [NkFontAtlas.cpp:790 in Build] -> [NkFontAtlas] Build():3535 glyphes rasterises, atlas 1024x1024, 1363 points non nuls
+
+[2026-12-12 21:11:30.095] [INF] [default] [NkFontEmbedded.cpp:20479 in AddToAtlas] -> [NkFontEmbedded] Police 'DejaVuSansMono' chargee : 15px
+
+[2026-12-12 21:11:30.132] [INF] [default] [NkFontAtlas.cpp:790 in Build] -> [NkFontAtlas] Build():2045 glyphes rasterises, atlas 1024x1024, 742 points non nuls
+
+[2026-12-12 21:11:30.155] [INF] [default] [NkFontEmbedded.cpp:20479 in AddToAtlas] -> [NkFontEmbedded] Police 'DejaVuSansMono' chargee : 15px
+
+[2026-12-12 21:11:30.193] [INF] [default] [NkFontAtlas.cpp:790 in Build] -> [NkFontAtlas] Build():2045 glyphes rasterises, atlas 1024x1024, 742 points non nuls
+
+[2026-12-12 21:11:30.223] [INF] [default] [: in ] -> [nkcode] dossier de l'executable : C:/Users/nyond/AppData/Local/Programs/NKCode
+[2026-12-12 21:11:30.224] [INF] [default] [: in ] -> [nkcode] emplacement : C:\Users\nyond\AppData\Local\NKCode\emplacement.cfg (deja a jour)
+[2026-12-12 21:11:30.224] [INF] [default] [: in ] -> [nkcode] Jenga EMBARQUE actif (aucun Python systeme requis)
+[2026-12-12 21:11:30.230] [INF] [default] [: in ] -> [nkcode] constructions : Jenga embarque, dans NKCode (aucun Python a installer)
+[2026-12-12 21:11:30.257] [INF] [default] [NkAppIcons.h:238 in NkChargerJeuIcones] -> [NKCode] textures (logo, icones) : C:/Users/nyond/AppData/Local/Programs/NKCode/data/textures/
+
+[2026-12-12 21:11:30.386] [INF] [default] [NkAppIcons.h:252 in NkChargerJeuIcones] -> [NKCode] jeu d'icones ? actuel ? (Actuel) catalogue : C:/Users/nyond/AppData/Local/Programs/NKCode/data/textures/icon/
+
+[2026-12-12 21:11:30.386] [INF] [default] [NkAppIcons.h:252 in NkChargerJeuIcones] -> [NKCode] jeu d'icones ? pastilles ? (Pastilles) integre : C:/Users/nyond/AppData/Local/Programs/NKCode/data/extensions/pastilles/
+
+[2026-12-12 21:11:30.386] [INF] [default] [NkAppIcons.h:252 in NkChargerJeuIcones] -> [NKCode] jeu d'icones ? trait ? (Trait) installe : C:/Users/nyond/AppData/Roaming/NKCode/extensions/trait/
+
+[2026-12-12 21:11:30.917] [INF] [default] [: in ] -> [nkcode] instance : j'ecoute pour ? C:/Users/nyond/OneDrive/Desktop/ALL REPOS/ani-2053 ? sur \\.\pipe\NKCode-923112d9c4931a12-15f40c771411082d (pid 4160)
+[2026-12-12 21:11:30.931] [INF] [default] [: in ] -> [flags] fichier seul (sans workspace Jenga) : C:/Users/nyond/AppData/Local/Programs/NKCode/tools/compilers/llvm-mingw/bin/clang++.exe
+[2026-12-12 21:11:32.313] [INF] [default] [: in ] -> [term] nouveau terminal: Windows PowerShell
+[2026-12-12 21:11:32.348] [INF] [default] [: in ] -> [lsp] clangd lance, initialize envoye (C:/Users/nyond/AppData/Local/Programs/NKCode/tools/compilers/llvm-mingw/bin/clangd.exe)
+[2026-12-12 21:11:32.348] [INF] [default] [: in ] -> [lsp] clangd PRET (initialise)
+[2026-12-12 21:11:32.389] [INF] [default] [NkFontEmbedded.cpp:20479 in AddToAtlas] -> [NkFontEmbedded] Police 'Inter' chargee : 15px
+
+[2026-12-12 21:11:32.398] [INF] [default] [NkFontEmbedded.cpp:20479 in AddToAtlas] -> [NkFontEmbedded] Police 'DejaVuSansMono' chargee : 15px
+
+[2026-12-12 21:11:32.399] [INF] [default] [NkFontAtlas.cpp:293 in AddFontFromFile] -> [NkFontAtlas] TTF lu:C:/Users/nyond/AppData/Local/Programs/NKCode/data/fonts/NotoSans-Regular.ttf(569208o)
+
+[2026-12-12 21:11:32.425] [INF] [default] [NkFontAtlas.cpp:790 in Build] -> [NkFontAtlas] Build():3535 glyphes rasterises, atlas 2048x2048, 2521 points non nuls
+
+[2026-12-12 21:11:32.562] [INF] [default] [: in ] -> [term] demarre dans: C:/Users/nyond/OneDrive/Desktop/ALL REPOS/ani-2053
+[2026-12-12 21:23:52.541] [INF] [default] [NkFontEmbedded.cpp:20479 in AddToAtlas] -> [NkFontEmbedded] Police 'DejaVuSansMono' chargee : 15px
+
+[2026-12-12 21:23:52.585] [INF] [default] [NkFontAtlas.cpp:790 in Build] -> [NkFontAtlas] Build():2045 glyphes rasterises, atlas 1024x1024, 742 points non nuls
+
+[2026-12-12 21:23:52.726] [INF] [default] [: in ] -> [ac] index projet PRET: 53 types, 419 membres, 266 fonctions
+[2026-12-12 21:24:05.690] [INF] [default] [: in ] -> [hover] 'responsabilites' L17:C34 -> plusieurs responsabilites
+[2026-12-12 21:24:13.658] [INF] [default] [: in ] -> [term] nouvelle session : Windows PowerShell
+[2026-12-12 21:24:13.675] [INF] [default] [: in ] -> [term] demarre dans: C:/Users/nyond/OneDrive/Desktop/ALL REPOS/ani-2053
+[2026-12-12 21:24:16.356] [INF] [default] [: in ] -> [hover] 'n' L21:C3 -> Je n
+[2026-12-12 21:25:52.589] [INF] [default] [: in ] -> [lsp] 0 diagnostic(s) <- C:\Users\nyond\OneDrive\Desktop\ALL REPOS\ani-2053\chapitre-14\exo5-le_test_qui_joue_une_partie\test_partie.cpp
+[2026-12-12 22:21:35.295] [INF] [default] [: in ] -> [lsp] 2 diagnostic(s) <- C:\Users\nyond\OneDrive\Desktop\ALL REPOS\ani-2053\chapitre-14\exo5-le_test_qui_joue_une_partie\test_partie.cpp
+[2026-12-12 22:21:35.312] [INF] [default] [: in ] -> [lsp] 2 diagnostic(s) <- C:\Users\nyond\OneDrive\Desktop\ALL REPOS\ani-2053\chapitre-14\exo5-le_test_qui_joue_une_partie\test_partie.cpp
+[2026-12-12 22:21:36.861] [INF] [default] [: in ] -> [lsp] 0 diagnostic(s) <- C:\Users\nyond\OneDrive\Desktop\ALL REPOS\ani-2053\chapitre-14\exo5-le_test_qui_joue_une_partie\test_partie.cpp
+[2026-12-12 22:21:36.878] [INF] [default] [: in ] -> [lsp] 0 diagnostic(s) <- C:\Users\nyond\OneDrive\Desktop\ALL REPOS\ani-2053\chapitre-14\exo5-le_test_qui_joue_une_partie\test_partie.cpp
+[2026-12-12 22:21:38.362] [INF] [default] [: in ] -> [lsp] 1 diagnostic(s) <- C:\Users\nyond\OneDrive\Desktop\ALL REPOS\ani-2053\chapitre-14\exo5-le_test_qui_joue_une_partie\test_partie.cpp
+[2026-12-12 22:21:38.378] [INF] [default] [: in ] -> [lsp] 21 diagnostic(s) <- C:\Users\nyond\OneDrive\Desktop\ALL REPOS\ani-2053\chapitre-14\exo5-le_test_qui_joue_une_partie\test_partie.cpp
+[2026-12-12 22:21:39.596] [INF] [default] [: in ] -> [hover] 'gagnant2' L27:C25 -> (rien)
+[2026-12-12 22:28:11.011] [INF] [default] [: in ] -> [lsp] 20 diagnostic(s) <- C:\Users\nyond\OneDrive\Desktop\ALL REPOS\ani-2053\chapitre-14\exo5-le_test_qui_joue_une_partie\test_partie.cpp
+[2026-12-12 22:28:11.043] [INF] [default] [: in ] -> [lsp] 21 diagnostic(s) <- C:\Users\nyond\OneDrive\Desktop\ALL REPOS\ani-2053\chapitre-14\exo5-le_test_qui_joue_une_partie\test_partie.cpp
+[2026-12-12 22:31:14.844] [INF] [default] [: in ] -> [hover] 'positions' L10:C239 -> (rien)
+[2026-12-12 22:31:17.492] [INF] [default] [: in ] -> [hover] 'verifie' L10:C12 -> ne verifie
+[2026-12-12 22:33:50.982] [INF] [default] [: in ] -> [term] nouvelle session : Windows PowerShell
+[2026-12-12 22:33:50.999] [INF] [default] [: in ] -> [term] demarre dans: C:/Users/nyond/OneDrive/Desktop/ALL REPOS/ani-2053
+[2026-12-12 22:33:55.149] [INF] [default] [: in ] -> [term] nouvelle session : Windows PowerShell
+[2026-12-12 22:33:55.165] [INF] [default] [: in ] -> [term] demarre dans: C:/Users/nyond/OneDrive/Desktop/ALL REPOS/ani-2053
+[2026-12-12 22:37:30.877] [INF] [default] [: in ] -> [term] nouvelle session : Windows PowerShell
+[2026-12-12 22:37:30.893] [INF] [default] [: in ] -> [term] demarre dans: C:/Users/nyond/OneDrive/Desktop/ALL REPOS/ani-2053
+[2026-12-12 22:38:30.433] [INF] [default] [: in ] -> [term] nouvelle session : Windows PowerShell
+[2026-12-12 22:38:30.448] [INF] [default] [: in ] -> [term] demarre dans: C:/Users/nyond/OneDrive/Desktop/ALL REPOS/ani-2053
+[2026-12-12 22:38:54.514] [INF] [default] [: in ] -> [term] nouvelle session : Windows PowerShell
+[2026-12-12 22:38:54.530] [INF] [default] [: in ] -> [term] demarre dans: C:/Users/nyond/OneDrive/Desktop/ALL REPOS/ani-2053
+[2026-12-12 22:51:23.810] [INF] [default] [NkEditorShell.cpp:273 in NkDetecterGel] -> [portes] l'entree du corps est masquee depuis 2015.86 ms : porte(s) O(souris sur popup)+R(saisie reservee) ; popupDepth 1 ; sources ouvertes : question de fermeture
+[2026-12-12 22:51:24.893] [INF] [default] [NkEditorShell.cpp:228 in NkGelBilanSession] -> [gel] NKCode - IDE (Jenga) : 0 episode(s) signale(s) ; pire masquage continu de la session 169 image(s) (3098.18 ms), porte(s) O(souris sur popup)+R(saisie reservee)
+[2026-12-12 22:51:24.893] [INF] [default] [NkEditorShell.cpp:1384 in Run] -> [entree] NKCode - IDE (Jenga) : 1 transition(s) de bouton arrivee(s) entre deux images et rendue(s) a l'image suivante (aucune perdue)
+[2026-12-12 22:51:24.893] [INF] [default] [NkEditorShell.cpp:1391 in Run] -> [repos] NKCode - IDE (Jenga) : 77771 image(s) a pleine cadence, 47025 image(s) de repos en 5994.03 s
+[2026-12-12 22:51:25.231] [INF] [default] [NkDX11Renderer2D.cpp:520 in Shutdown] -> [NkDX11-2D] Shutdown
+[2026-12-12 22:51:25.321] [INF] [default] [NkDX11Context.cpp:415 in Shutdown] -> [NkDX11] Shutdown OK
+
