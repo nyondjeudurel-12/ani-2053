@@ -1,0 +1,11 @@
+commit : 00ae3c56
+
+Ce que les tests prouvent :
+- Les opérations d'annulation et de rétablissement fonctionnent sur les éléments de la planche.
+- Un déplacement de 100 étapes regroupé sous un même geste s'annule en une seule fois.
+- La profondeur maximale de l'historique est respectée.
+- Les 11 tests automatisés passent.
+
+Ce qu'ils ne prouvent pas :
+- Ils ne prouvent pas que l'historique est intégré à l'interface complète de NkRef.
+- Les traits de dessin (strokes) ne sont pas sauvegardés ni restaurés par ces instantanés.
