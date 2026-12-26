@@ -1,0 +1,22 @@
+Commit : a renseigner apres le premier commit
+
+Point d'arret : EDITION_DE_LIENS
+
+Fichier moteur :
+Kernel/Runtime/NKGraph/src/NKGraph/NkNodeGraph.inl
+
+Ligne 241-242 :
+Connect appelle Accepts. Si les types ne sont pas compatibles, la connexion retourne NkLinkError::TypeMismatch.
+
+Temoins :
+0 : la connexion reel vers texte echoue et le noeud affichage ne recoit aucune valeur.
+5 : le calcul independant de l'addition avec A = 2 et B = 3.
+5 : apres AllowConversion et une nouvelle connexion, l'evaluation manuelle transmet le resultat.
+
+Definition et appels :
+AllowConversion (lignes 77-85) enregistre une paire de types autorisee.
+Accepts (lignes 87-96) verifie cette autorisation.
+Connect (lignes 241-242) utilise Accepts avant de creer le lien.
+
+Verdict :
+AllowConversion autorise une connexion, mais ne convertit aucune valeur. BuildPlan construit un plan d'execution, mais ne realise pas l'evaluation. Le projet doit implementer un mecanisme d'evaluation qui transporte les valeurs entre les noeuds et execute les conversions autorisees. Les valeurs par defaut doivent egalement etre gerees par le programme d'evaluation.

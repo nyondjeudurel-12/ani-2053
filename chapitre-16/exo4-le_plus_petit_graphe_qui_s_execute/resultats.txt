@@ -1,0 +1,9 @@
+connexion exec : ok
+connexion donnees : type-incompatible
+BuildPlan : ok
+nombre d'etapes : 3
+through the graph : 0
+the node alone : 5
+connexion apres conversion : ok
+BuildPlan apres correction : ok
+after fix : 5
