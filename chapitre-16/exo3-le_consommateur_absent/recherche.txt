@@ -1,0 +1,120 @@
+RECHERCHE — EXERCICE 3 : LE CONSOMMATEUR ABSENT
+
+1. COMMIT EXAMINÉ
+
+Commande exécutée :
+git log -1 --format=%h
+
+Résultat :
+0d50a971f
+
+2. RECHERCHE DES INCLUSIONS
+
+Commande exécutée :
+git grep -n -E '#[[:space:]]*include.*NkGraphDocument\.h'
+
+Résultats :
+
+Applications/NKEditMeshHarness/src/main.cpp:39
+Kernel/Runtime/NKGraph/tests/mesure_directive_inconnue.cpp:3
+Kernel/Runtime/NKGraph/tests/mesure_groupes.cpp:6
+Kernel/Runtime/NKGraph/tests/mesure_malformee.cpp:3
+
+CLASSIFICATION DES FICHIERS
+
+1. Applications/NKEditMeshHarness/src/main.cpp
+   - Fichier C++ de code.
+   - Situé hors de Kernel/Runtime/NKGraph.
+   - Appartient à NKEditMeshHarness, un banc de test.
+   - Utilise NkEvalPlan et appelle BuildPlan.
+
+2. Kernel/Runtime/NKGraph/tests/mesure_directive_inconnue.cpp
+   - Fichier C++ de test.
+   - Situé dans le dossier étudié.
+   - Ce fichier n'entre donc pas dans le décompte des inclusions hors du dossier.
+
+3. Kernel/Runtime/NKGraph/tests/mesure_groupes.cpp
+   - Fichier C++ de test.
+   - Situé dans le dossier étudié.
+   - Utilise NkEvalPlan et appelle BuildPlan.
+
+4. Kernel/Runtime/NKGraph/tests/mesure_malformee.cpp
+   - Fichier C++ de test.
+   - Situé dans le dossier étudié.
+   - Ce fichier n'entre donc pas dans le décompte des inclusions hors du dossier.
+
+3. LES TROIS NOMBRES
+
+Hors du dossier : 1
+Dont du code : 1
+Ceux qui l'emploient : 1
+
+Explication :
+Une seule inclusion de NkGraphDocument.h se trouve hors de Kernel/Runtime/NKGraph. Elle est dans Applications/NKEditMeshHarness/src/main.cpp. Ce fichier utilise effectivement NkEvalPlan et BuildPlan, mais il appartient à un banc de test.
+
+4. RECHERCHE DE BUILDPLAN
+
+Commande exécutée :
+git grep -n "BuildPlan"
+
+Résultats et classification :
+
+- Kernel/Runtime/NKGraph/src/NKGraph/NkGraphDocument.h:26
+  Commentaire mentionnant BuildPlan.
+
+- Kernel/Runtime/NKGraph/src/NKGraph/NkGraphDocument.h:122
+  Déclaration de BuildPlan :
+  NkPlanError BuildPlan(NkEvalPlan &out) const;
+
+- Kernel/Runtime/NKGraph/src/NKGraph/NkGraphDocument.inl:380
+  Définition de BuildPlan :
+  inline NkPlanError NkGraphDocument::BuildPlan(NkEvalPlan &out) const {
+
+- Applications/NKEditMeshHarness/src/main.cpp
+  Appels à BuildPlan dans un banc de test.
+
+- Kernel/Runtime/NKGraph/tests/mesure_groupes.cpp
+  Appels à BuildPlan dans un test.
+
+- Kernel/Runtime/NKGraph/CATALOGUE_NOEUDS.md
+  Mention de BuildPlan dans la documentation.
+
+- Kernel/Runtime/NKGraph/ROADMAP.md
+  Mention de BuildPlan dans la documentation.
+
+- Kernel/Runtime/NKGraph/SPECIFICATION_VISUELLE.md
+  Mentions de BuildPlan dans la documentation.
+
+- Kernel/Runtime/NKGraph/tests/mesure_groupes.sortie.txt
+  Mentions de BuildPlan dans une sortie de test.
+
+DÉFINITION RECHERCHÉE
+
+La définition existe dans :
+Kernel/Runtime/NKGraph/src/NKGraph/NkGraphDocument.inl:380
+
+Elle possède un corps entre accolades. Il ne s'agit donc pas seulement d'une déclaration.
+
+5. NOMBRE D'APPELS EN DEHORS DES BANCS DE TEST
+
+Dans Applications/NKEditMeshHarness/src/main.cpp, neuf appels à BuildPlan ont été trouvés.
+
+Dans Kernel/Runtime/NKGraph/tests/mesure_groupes.cpp, quatre appels à BuildPlan ont été trouvés.
+
+Tous ces appels appartiennent à des bancs de test.
+
+Nombre d'appels à BuildPlan en dehors des bancs de test : 0.
+
+6. VERDICT
+
+SANS_CONSOMMATEUR
+
+BuildPlan est déclaré dans NkGraphDocument.h et défini dans NkGraphDocument.inl.
+
+La recherche montre que BuildPlan et NkEvalPlan sont utilisés dans des bancs de test, notamment NKEditMeshHarness et mesure_groupes.cpp.
+
+Cependant, aucun appel à BuildPlan n'a été trouvé dans un véritable consommateur de bibliothèque en dehors des bancs de test.
+
+Les bancs de test vérifient le fonctionnement de BuildPlan, mais ils ne constituent pas un consommateur réel de cette fonctionnalité.
+
+Le verdict est donc : SANS_CONSOMMATEUR.
