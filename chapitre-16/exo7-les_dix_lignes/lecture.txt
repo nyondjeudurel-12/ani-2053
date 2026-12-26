@@ -1,0 +1,17 @@
+Le lecteur : employé de commerce, ne programme pas (profil estimé, à confirmer).
+
+Lignes comprises : 7/10
+
+Lignes relues : 2, 6, 7
+
+Mes recritures :
+
+Ligne 2 : Ouvrez la fenêtre de commande et lancez le programme.
+
+Ligne 6 : Comptez les liens entre les fichiers et indiquez ce nombre.
+
+Ligne 7 : Pour chaque lien, indiquez d'abord le fichier de départ, puis le fichier qu'il utilise.
+
+Ce que je change dans l'outil :
+
+L'essai estimatif montre que le démarrage et la saisie des liens peuvent être difficiles à comprendre. J'ajouterai des indications visibles pour guider l'utilisateur pendant la saisie, notamment pour le nombre de liens et les deux noms à fournir.

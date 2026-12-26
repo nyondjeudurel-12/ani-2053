@@ -1,0 +1,12 @@
+La mesure du terrain — un outil pour mesurer les fichiers d'un projet.
+
+1. Ouvrez le dossier contenant le programme.
+2. Lancez le programme préparé.
+3. Indiquez combien de fichiers vous voulez examiner.
+4. Donnez le nom du premier fichier, son emplacement et son nombre de lignes.
+5. Faites de même pour chaque autre fichier.
+6. Indiquez combien de liens existent entre ces fichiers.
+7. Pour chaque lien, donnez le nom du fichier qui en utilise un autre.
+8. Laissez le programme afficher les résultats.
+9. Regardez quels fichiers donnent accès au plus grand nombre de lignes.
+10. Pour plus de détails, consultez les explications fournies avec le programme.
