@@ -1,0 +1,118 @@
+ARCHÉOLOGIE D'UN FICHIER SOURCE
+
+1. IDENTIFICATION
+
+Dépôt étudié : Nkentseu
+
+Commit courant relevé :
+0d50a971f
+
+Fichier étudié :
+Kernel/Runtime/NKImage/src/NKImage/Codecs/VP8/NkVp8Decoder.cpp
+
+Ancien emplacement :
+Kernel/Runtime/NKMedia/src/NKMedia/Codecs/Video/VP8/NkVp8Decoder.cpp
+
+Le fichier a été déplacé de NKMedia vers NKImage. Le renommage apparaît dans le commit 00ae3c56e.
+
+Remarque : le chemin actuel est celui identifié dans l'historique Git. Le fichier n'est pas présent dans le répertoire de travail actuellement examiné.
+
+
+2. COMMANDES UTILISÉES
+
+Historique sans suivre les renommages :
+
+git log --all --oneline -- "Kernel/Runtime/NKImage/src/NKImage/Codecs/VP8/NkVp8Decoder.cpp"
+
+Historique en suivant les renommages :
+
+git log --all --follow --oneline -- "Kernel/Runtime/NKImage/src/NKImage/Codecs/VP8/NkVp8Decoder.cpp"
+
+Nombre de commits sans --follow : 1
+
+Nombre de commits avec --follow : 13
+
+Le résultat montre que l'historique du fichier est plus ancien que son emplacement actuel. Sans --follow, Git ne retrouve qu'une partie de son parcours.
+
+
+3. TROIS MOMENTS IMPORTANTS DE SON HISTOIRE
+
+MOMENT 1 — 21 juillet 2026, commit 11ce8eaac
+
+Modification observée :
+
+Le fichier est introduit avec 168 lignes. Il contient notamment la fonction NkVp8ParseCompressedHeader et la fonction NkVp8ResetFrameContext.
+
+Le code initialise les paramètres persistants d'une image clé et lit plusieurs parties de l'en-tête compressé VP8 : segmentation, filtre de boucle, nombre de partitions et quantification.
+
+Cause technique visible dans le code :
+
+Le décodeur avait besoin d'interpréter correctement les informations de l'en-tête compressé avant de pouvoir décoder les données de l'image. Le code précise que l'ordre de lecture des champs a été vérifié par comparaison avec libvpx.
+
+MOMENT 2 — 21 juillet 2026, commit aa52a50d5
+
+Modification observée :
+
+Le fichier reçoit une nouvelle fonction appelée NkVp8DecodeKeyFrameModes.
+
+Elle décode notamment :
+- les identifiants de segmentation des macroblocs ;
+- le drapeau indiquant l'absence de coefficients ;
+- les modes de prédiction luma ;
+- les 16 modes des sous-blocs 4×4 lorsque le mode B_PRED est utilisé ;
+- les modes de prédiction chroma.
+
+Le code ajoute également des fonctions pour retrouver les modes des blocs voisins situés au-dessus et à gauche.
+
+Cause technique visible dans le code :
+
+Après la lecture de l'en-tête, le décodeur devait interpréter les modes de prédiction de chaque macrobloc. Ces modes dépendent aussi des blocs voisins. Le code ajoute donc la gestion de ces contextes pour décoder correctement les modes des images clés.
+
+MOMENT 3 — 21 juillet 2026, commit ffcbc529c
+
+Modification observée :
+
+Le fichier reçoit une importante partie consacrée à la reconstruction de l'image.
+
+Le code ajoute notamment :
+- la transformée inverse de Walsh-Hadamard 4×4 ;
+- la transformée inverse en cosinus discrète (IDCT) 4×4 ;
+- des versions optimisées pour les blocs contenant uniquement un coefficient DC ;
+- des fonctions de prédiction intra ;
+- des opérations de reconstruction des pixels avec saturation entre 0 et 255.
+
+Cause technique visible dans le code :
+
+La lecture des informations et des modes ne suffisait pas à produire une image décodée. Il fallait transformer les coefficients, calculer les prédictions et reconstruire les pixels. Ce commit apporte ces opérations de reconstruction.
+
+
+4. RENOMMAGE ET DÉPLACEMENT
+
+Le commit 00ae3c56e montre le déplacement du fichier :
+
+Ancien chemin :
+Kernel/Runtime/NKMedia/src/NKMedia/Codecs/Video/VP8/NkVp8Decoder.cpp
+
+Nouveau chemin :
+Kernel/Runtime/NKImage/src/NKImage/Codecs/VP8/NkVp8Decoder.cpp
+
+Git identifie ce changement comme un renommage avec une similarité de 94 %.
+
+Ce déplacement explique pourquoi l'historique obtenu avec --follow est plus long que celui obtenu sans cette option.
+
+
+5. FORME ACTUELLE DU FICHIER D'APRÈS SON HISTORIQUE
+
+L'historique montre une évolution progressive du décodeur VP8.
+
+Au départ, le travail porte sur la lecture de l'en-tête compressé. Il s'étend ensuite au décodage des modes des macroblocs, puis à la reconstruction des pixels à partir des coefficients et des prédictions.
+
+Le fichier est donc devenu une partie du décodeur VP8 chargée de plusieurs étapes importantes du traitement d'une image.
+
+Son déplacement de NKMedia vers NKImage montre également une évolution de son organisation dans le dépôt.
+
+CONCLUSION
+
+L'option --follow est indispensable pour retrouver l'histoire complète de ce fichier, car son emplacement a changé.
+
+Les trois commits étudiés montrent une évolution technique vérifiable : lecture de l'en-tête, décodage des modes des macroblocs et reconstruction de l'image.
