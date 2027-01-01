@@ -1,0 +1,92 @@
+# Exercice 5 — Le sixième backend
+
+## 1. Commit de référence
+
+Dépôt analysé : Nkentseu
+
+Commit étudié : 991afd2a7
+
+## 2. Technologie choisie
+
+Technologie : Apple Metal.
+
+Les backends 2D déjà présents dans NKCanvas sont Software, OpenGL, Vulkan, DirectX 11 et DirectX 12.
+
+Metal constitue un candidat pour un sixième backend. L'analyse de NkRenderer2DFactory.cpp montre que le cas NK_GFX_API_METAL n'est pas encore implémenté : le moteur indique que le renderer Metal 2D n'est pas disponible et retourne nullptr.
+
+## 3. Estimation avant mesure
+
+Estimation initiale : 6 fichiers concernés.
+
+Cette estimation correspond à l'ordre de grandeur attendu pour étudier l'intégration d'un backend similaire à DirectX 12.
+
+## 4. Mesure reproductible
+
+Commande exécutée depuis la racine du dépôt Nkentseu :
+
+git grep -l NkDX12Renderer2D -- "*.h" "*.cpp" "*.jenga"
+
+Résultat : 6 fichiers.
+
+## 5. Fichiers détectés
+
+1. Kernel/Runtime/NKCanvas/src/NKCanvas/Backend/DirectX/NkDX12Renderer2D.cpp
+2. Kernel/Runtime/NKCanvas/src/NKCanvas/Backend/DirectX/NkDX12Renderer2D.h
+3. Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Core/NkIRenderer2D.h
+4. Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Core/NkRenderer2D.h
+5. Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Core/NkRenderer2DFactory.cpp
+6. Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/NkTexture.cpp
+
+## 6. Classification pour un backend Metal
+
+### Fichiers backend spécifiques à créer
+
+- Kernel/Runtime/NKCanvas/src/NKCanvas/Backend/Metal/NkMetalRenderer2D.h
+- Kernel/Runtime/NKCanvas/src/NKCanvas/Backend/Metal/NkMetalRenderer2D.cpp
+
+Ces fichiers contiendraient respectivement la déclaration et l'implémentation du renderer Metal.
+
+### Fichier partagé à modifier
+
+- Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Core/NkRenderer2DFactory.cpp
+
+Il faudrait ajouter l'inclusion du backend Metal et sa création dans la fabrique, ainsi que la prise en charge de NK_GFX_API_METAL.
+
+### Fichiers contenant uniquement des mentions ou commentaires
+
+- Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Core/NkIRenderer2D.h
+- Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Core/NkRenderer2D.h
+- Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/NkTexture.cpp
+
+Les références à NkDX12Renderer2D dans ces fichiers sont des commentaires. Elles ne constituent pas, à elles seules, des dépendances actives à modifier.
+
+## 7. Comparaison et écart
+
+Estimation initiale : 6 fichiers.
+
+Mesure obtenue : 6 fichiers.
+
+Écart entre estimation et mesure brute : 0 fichier.
+
+Cependant, les six résultats ne correspondent pas à six modifications nécessaires.
+
+Après classification :
+- 2 fichiers backend à créer ;
+- 1 fichier partagé à modifier ;
+- 3 fichiers contenant seulement des mentions ou commentaires.
+
+Le périmètre d'intervention identifié est donc de 3 fichiers. La différence entre les 6 références mesurées et les 3 fichiers d'intervention s'explique par les commentaires qui ne nécessitent pas de modification fonctionnelle.
+
+## 8. Vérification du squelette
+
+Un squelette de classe NkMetalRenderer2DSkeleton a été créé à partir de NkIRenderer2D.
+
+Les 30 méthodes virtuelles pures de l'interface sont redéfinies.
+
+La compilation syntaxique avec clang++ -std=c++17 -Wall -fsyntax-only a réussi.
+
+Résultat obtenu :
+
+SQUELETTE COMPLET
+
+Ce squelette vérifie la conformité à l'interface commune. Il ne constitue pas une implémentation fonctionnelle de Metal.
