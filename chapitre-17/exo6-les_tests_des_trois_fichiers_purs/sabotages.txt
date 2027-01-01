@@ -1,0 +1,38 @@
+﻿commit : 991afd2a7
+
+1. NkRefView.h  PixelToWorld : inversion du signe de la coordonnée X. ATTRAPE : les tests de conversion et d'aller-retour échouent.
+
+2. NkRefView.h  WorldToPixel : inversion du signe de la coordonnée X. ATTRAPE : le test d'aller-retour échoue.
+
+3. NkRefView.h  PanByPixels : inversion du sens du déplacement horizontal. ATTRAPE : le test de déplacement horizontal échoue.
+
+4. NkRefView.h  ZoomAtPixel : remplacement de la limite minimale du zoom par 0.001. ATTRAPE : le test de limite minimale échoue.
+
+5. NkRefView.h  GridSpacing : remplacement du multiplicateur 2.0 par 4.0 dans la première boucle. RATE : les tests initiaux ne détectent pas cette modification, car la seconde boucle corrige l'espacement final.
+
+6. NkRefBoard.h  HalfSize : remplacement du facteur 0.5 par 0.25 sur X. ATTRAPE : le test de demi-taille X échoue.
+
+7. NkRefBoard.h  Contains : remplacement de <= par < sur la limite droite. ATTRAPE après ajout d'un test vérifiant explicitement l'inclusion du bord droit.
+
+8. NkRefBoard.h  HitTest : inversion du parcours des éléments, du plus récent au plus ancien vers le plus ancien au plus récent. ATTRAPE : le test de détection de l'élément du dessus échoue.
+
+9. NkRefBoard.h  MirrorSelected : erreur dans la branche horizontale : modification de mirrorY au lieu de mirrorX. ATTRAPE : les tests de miroir horizontal et vertical échouent.
+
+10. NkRefFile.h  NkRefSerialize : remplacement de la version écrite 1 par 2. ATTRAPE : le test de version 1 échoue. La désérialisation échoue également et une assertion de NkVector interrompt l'exécution.
+
+Les tests ajoutes :
+
+- Test exact de l'espacement de la grille : vérification de GridSpacing(5.0f) avec un zoom de 1.0f et une valeur attendue de 8.0f.
+- Test de la limite droite : vérification que Contains accepte un point situé exactement sur le bord droit de l'image.
+
+Ce que la suite ne prouve pas :
+
+- Elle ne prouve pas que l'interface graphique fonctionne correctement.
+- Elle ne vérifie pas le rendu réel des images à l'écran.
+- Elle ne couvre pas toutes les valeurs numériques possibles.
+- Elle ne garantit pas l'absence de bugs dans toutes les situations.
+- Elle ne constitue pas un test exhaustif des performances ou de la compatibilité entre plateformes.
+- Les tests portent sur les comportements ciblés de NkRefView.h, NkRefBoard.h et NkRefFile.h, en mémoire.
+
+Bilan : 10 sabotages réalisés, 9 détectés dès le premier essai ou après ajout d'un test, et 1 non détecté par les tests initiaux. Les sources sabotées ont été restaurées. Les 60 tests finaux passent avec 0 échec.
+

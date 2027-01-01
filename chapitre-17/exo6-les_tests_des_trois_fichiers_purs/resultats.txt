@@ -1,0 +1,64 @@
+01 - Vue : centre X initial : OK
+02 - Vue : centre Y initial : OK
+03 - Vue : zoom initial : OK
+04 - Vue : conversion pixel vers monde X : OK
+05 - Vue : conversion pixel vers monde Y : OK
+06 - Vue : aller-retour pixel X : OK
+07 - Vue : aller-retour pixel Y : OK
+08 - Vue : deplacement horizontal : OK
+09 - Vue : deplacement vertical : OK
+10 - Vue : zoom double : OK
+11 - Vue : ancre X immobile au zoom : OK
+12 - Vue : ancre Y immobile au zoom : OK
+13 - Vue : limite minimale du zoom : OK
+14 - Vue : limite maximale du zoom : OK
+15 - Vue : grille adaptee au zoom : OK
+16 - Vue : espacement exact de la grille : OK
+17 - Planche : premier identifiant : OK
+18 - Planche : deuxieme identifiant distinct : OK
+19 - Planche : nombre de deux images : OK
+20 - Planche : position initiale : OK
+21 - Planche : dimensions de la premiere image : OK
+22 - Planche : demi-taille X : OK
+23 - Planche : demi-taille Y : OK
+24 - Planche : centre contenu dans image : OK
+25 - Planche : bord droit inclus : OK
+26 - Planche : point exterieur rejete : OK
+27 - Planche : element du dessus detecte : OK
+28 - Planche : selection simple : OK
+29 - Planche : selection additive : OK
+30 - Planche : deplacement des elements selectionnes : OK
+31 - Planche : miroir horizontal : OK
+32 - Planche : miroir vertical : OK
+33 - Planche : changement de profondeur : OK
+34 - Planche : suppression des elements selectionnes : OK
+35 - Planche : creation d'un trait : OK
+36 - Planche : filtrage des micro mouvements : OK
+37 - Planche : ajout d'un point au trait : OK
+38 - Planche : annulation du dernier trait : OK
+39 - Fichier : donnees serialisees non vides : OK
+40 - Fichier : signature NKRF : OK
+41 - Fichier : version 1 : OK
+42 - Fichier : serialisation deterministe : OK
+43 - Fichier : lecture reussie : OK
+44 - Fichier : nombre d'images restaure : OK
+45 - Fichier : position restauree : OK
+46 - Fichier : echelle restauree : OK
+47 - Fichier : rotation restauree : OK
+48 - Fichier : opacite restauree : OK
+49 - Fichier : miroir X restaure : OK
+50 - Fichier : miroir Y restaure : OK
+51 - Fichier : octets source de la premiere image : OK
+52 - Fichier : octets source de la deuxieme image : OK
+53 - Fichier : centre de vue restaure : OK
+54 - Fichier : zoom restaure : OK
+55 - Fichier : theme sombre restaure : OK
+56 - Fichier : grille masquee restauree : OK
+57 - Fichier : trait restaure : OK
+58 - Fichier : couleur du trait restauree : OK
+59 - Fichier : signature invalide rejetee : OK
+60 - Fichier : donnees tronquees rejetees : OK
+
+Tests executes : 60
+Echecs : 0
+TOUS LES TESTS PASSENT
